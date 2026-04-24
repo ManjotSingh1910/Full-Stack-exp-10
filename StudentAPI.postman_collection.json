@@ -1,0 +1,147 @@
+{
+  "info": {
+    "_postman_id": "student-api-collection",
+    "name": "Student CRUD API – Full Stack 10",
+    "description": "Complete CRUD API for the Student Management System built with Node.js, Express.js & MongoDB",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "BASE_URL", "value": "http://localhost:5000", "type": "string" },
+    { "key": "STUDENT_ID", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "🏠 Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/", "host": ["{{BASE_URL}}"], "path": [""] }
+      }
+    },
+    {
+      "name": "📊 Get Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/api/students/stats", "host": ["{{BASE_URL}}"], "path": ["api", "students", "stats"] }
+      }
+    },
+    {
+      "name": "📋 Get ALL Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/students?page=1&limit=10",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students"],
+          "query": [
+            { "key": "page", "value": "1" },
+            { "key": "limit", "value": "10" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "🔍 Get Students by Course (filter)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/students?course=Full Stack Development",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students"],
+          "query": [{ "key": "course", "value": "Full Stack Development" }]
+        }
+      }
+    },
+    {
+      "name": "🔎 Search Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/students?search=aarav",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students"],
+          "query": [{ "key": "search", "value": "aarav" }]
+        }
+      }
+    },
+    {
+      "name": "👤 Get Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/students/{{STUDENT_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students", "{{STUDENT_ID}}"]
+        }
+      }
+    },
+    {
+      "name": "➕ Create Student",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if(res.success && res.data && res.data._id) {",
+              "  pm.collectionVariables.set('STUDENT_ID', res.data._id);",
+              "  console.log('Saved STUDENT_ID:', res.data._id);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Student\",\n  \"email\": \"test.student@example.com\",\n  \"course\": \"Full Stack Development\",\n  \"age\": 21,\n  \"phone\": \"9876543299\"\n}"
+        },
+        "url": { "raw": "{{BASE_URL}}/api/students", "host": ["{{BASE_URL}}"], "path": ["api", "students"] }
+      }
+    },
+    {
+      "name": "✏️ Update Student (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Student Name\",\n  \"email\": \"test.student@example.com\",\n  \"course\": \"Data Science\",\n  \"age\": 22,\n  \"phone\": \"9000000001\"\n}"
+        },
+        "url": {
+          "raw": "{{BASE_URL}}/api/students/{{STUDENT_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students", "{{STUDENT_ID}}"]
+        }
+      }
+    },
+    {
+      "name": "🗑️ Delete Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{BASE_URL}}/api/students/{{STUDENT_ID}}",
+          "host": ["{{BASE_URL}}"],
+          "path": ["api", "students", "{{STUDENT_ID}}"]
+        }
+      }
+    },
+    {
+      "name": "❌ 404 – Invalid Route",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{BASE_URL}}/api/unknown", "host": ["{{BASE_URL}}"], "path": ["api", "unknown"] }
+      }
+    }
+  ]
+}
